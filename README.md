@@ -1,43 +1,78 @@
-# HoYo Daily Sign-in Desktop
+# HoYo Daily｜每日簽到・兌換碼自動化
 
-Windows 桌面工具，透過 HoYoLAB 官方網頁／API 流程處理每日簽到與公開兌換碼。它不修改遊戲檔案、不注入 DLL、不讀取遊戲記憶體，也不自動操作遊戲內客戶端。
+Windows 桌面工具，透過 HoYoLAB 官方網頁／API 流程處理每日簽到與公開兌換碼。支援原神、崩壞：星穹鐵道、絕區零，多帳號，Discord 通知。
 
-## 本機桌面版
+它不修改遊戲檔案、不注入 DLL、不讀取遊戲記憶體，也不自動操作遊戲內客戶端。
 
-- 多帳號與原神、星穹鐵道、絕區零。
-- HoYoLAB 視窗登入或手動 Cookie；秘密使用 Windows DPAPI 保存。
-- 每日簽到排程、Windows 開機啟動、公開兌換碼輪詢與 Discord Webhook。
-- 兌換碼之間固定間隔 10 秒，執行紀錄不會記錄 Cookie、Token 或 Webhook URL。
-- 「方案與授權」頁可離線驗證 7 天、1 個月與 1 年的 Premium 簽章授權碼；不需後端。
+**非 HoYoverse 官方產品**：獨立第三方工具，與 HoYoverse、HoYoLAB 及相關遊戲官方無隸屬、合作或背書關係。
 
-若要看使用教學請前往 [HoYo_Daily_Sign-in_使用教學.docx](HoYo_Daily_Sign-in_使用教學.docx)
+## 開始使用（3 分鐘）
 
-### 免費版與 Premium
+只需要一台 Windows 10 或 11 電腦、有網路、一個可以正常登入 HoYoLAB 的 HoYoverse 帳號。
 
-| 功能 | 免費版 | Premium／7 天體驗 |
+### 步驟 1：下載
+
+到 GitHub 官方 Release 頁下載最新版 EXE，只從官方 Release 下載。
+
+Windows 跳出 SmartScreen 警告是正常的（新程式、沒有簽章），先確認檔案來自官方 Release，再點「更多資訊」→「仍要執行」。
+
+### 步驟 2：登入
+
+1. 打開程式，左邊點「帳號管理」→「新增帳號」。
+2. 取一個你認得的名字，例如「主帳號」。
+3. 勾這個帳號要管的遊戲：原神、崩壞：星穹鐵道、絕區零。
+4. 點「使用 HoYoLAB 登入後新增」，在跳出的官方 HoYoLAB 視窗完成登入，登入完關掉視窗。
+5. 回到帳號管理，看到帳號出現在列表就是成功。
+
+登入資料只存在你自己的電腦，用 Windows 加密保存，程式不會把完整 Cookie 寫進紀錄。不要把密碼、驗證碼或 Cookie 交給任何人，也不要貼到公開群組。
+
+### 步驟 3：簽到
+
+1. 回到 Dashboard，按「立即簽到全部帳號」。
+2. 等完成訊息。成功、今日已簽到、登入失效都會顯示。
+3. 想每天自動簽：去「排程與紀錄」，勾「啟用每日自動簽到」，選一個時間（例如 04:00），按「儲存排程」。
+
+**重要：排程要程式一直開著才會跑，關掉程式或關機就不會簽。**
+
+## 兌換碼
+
+- 手動：去「排程與紀錄」→「兌換指定 Code」，選遊戲、輸入 Code，按「兌換所有已啟用帳號」。
+- 自動輪詢公開 Code 是 Premium 功能：勾「定期檢查公開 Code」，設定檢查間隔（至少 5 分鐘），程式會自己去找公開 Code 來兌換，處理過的不會重複兌。
+
+## Discord 通知（Premium，選用）
+
+1. 在你的 Discord 頻道設定裡建立一個 Webhook，複製 Webhook URL。
+2. 回程式的「排程與紀錄」，勾「啟用 Discord 通知」，貼上 URL，按「儲存 Discord」。
+3. 按「測試通知」，確認 Discord 頻道有收到測試訊息。
+
+Webhook URL 等於通知憑證，不要公開，懷疑外洩就立刻撤銷重建。
+
+## 免費版與 Premium
+
+| 功能 | 免費版 | Premium |
 | --- | --- | --- |
+| 價格 | 免費 | 月費 NT$99／90 天 NT$199／年費 NT$499 |
 | 帳號數 | 1 | 多帳號 |
 | 簽到與兌換 | 手動 | 手動與自動 |
 | 每日排程、公開 Code 輪詢 | — | ✓ |
 | Discord、Windows 開機啟動 | — | ✓ |
 | 本機日誌 | ✓ | ✓ |
 
-因本專案依 AGPL 發布，取得原始碼的人可自行修改程式；這些限制是產品方案功能，而非用來剝奪 AGPL 使用者的權利。
+第一次用可以先免費試用 7 天 Premium，試用完再決定要不要付費。
 
-```powershell
-npm install
-npm test
-npm start
-```
+## 常見問題
 
-建立 Windows 可攜版：
+- 顯示 Token 或 Cookie 已失效：去帳號管理更新 Cookie，或刪掉帳號後用 HoYoLAB 登入重新新增。
+- 顯示兌換冷卻（Redemption in cooldown）：這是 HoYoLAB 的限制，不是帳號壞掉，程式會等一下自動重試一次。
+- 立即檢查 Code 失敗：公開 Code 來源暫時連不上，不影響每日簽到，晚點再試。
+- 我在哪裡看結果？去「排程與紀錄」的「最近執行紀錄」。
 
-```powershell
-npm run dist
-```
+## 安全與風險，誠實先說
 
-## 授權
+- 登入資料只保存在本機，Windows 加密；執行紀錄不會記錄 Cookie、Token 或 Webhook URL。
+- HoYo Daily 是第三方工具，不是 HoYoverse 官方產品。自動化可能跟遊戲條款衝突，官方也可能改版讓功能暫時失效，沒有任何第三方工具能保證零風險。請自己評估帳號風險再使用。
+- 只從官方 Release 下載，確認版本與檔案完整性後再使用。
 
-本專案整合 AGPL-3.0 元件，因此整個合併作品依 **GNU Affero General Public License v3.0 or later** 發布。請閱讀 [LICENSE](LICENSE)、`THIRD_PARTY_NOTICES.md`、`THIRD_PARTY_CHANGES.md` 與 `THIRD_PARTY_LICENSES/`。
+## 開源與授權
 
-每一個 EXE 發行版本都必須在同一個下載頁面，免費提供可對應該版本的原始碼 ZIP。發行時請將下載連結、版本與 SHA-256 填入 [SOURCE_CODE.md](SOURCE_CODE.md)。
+本專案依 GNU Affero General Public License v3.0（AGPL-3.0）發布。每一個 EXE 發行版本都會在同一個下載頁面免費提供對應版本的原始碼。
